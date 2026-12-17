@@ -1,0 +1,79 @@
+{
+  "full": {
+    "cited_scene_ids": [
+      "A3S1",
+      "A4S1",
+      "A4S2",
+      "A5S1",
+      "A5S2",
+      "A5S3"
+    ],
+    "invalid_citations": [],
+    "rubric_scenes_cited": [
+      "A3S1",
+      "A4S1",
+      "A4S2",
+      "A5S1",
+      "A5S2",
+      "A5S3"
+    ],
+    "rubric_scenes_missed": [],
+    "prompt_tokens": 39937,
+    "completion_tokens": 10840,
+    "elapsed_s": 267.0,
+    "retrieved_scene_ids": null,
+    "distinct_ripple_scenes": 3,
+    "clue_scene_ids": [
+      "A4S1",
+      "A4S2",
+      "A5S2"
+    ],
+    "anchor_scene_ids": [
+      "A5S3",
+      "A5S3"
+    ]
+  },
+  "retrieval": {
+    "cited_scene_ids": [
+      "A1S2",
+      "A3S3",
+      "A5S1",
+      "A5S2",
+      "A5S3"
+    ],
+    "invalid_citations": [],
+    "rubric_scenes_cited": [
+      "A5S1",
+      "A5S2",
+      "A5S3"
+    ],
+    "rubric_scenes_missed": [
+      "A3S1",
+      "A4S1",
+      "A4S2"
+    ],
+    "prompt_tokens": 12442,
+    "completion_tokens": 10399,
+    "elapsed_s": 175.15,
+    "retrieved_scene_ids": [
+      "A1S2",
+      "A2S4",
+      "A3S3",
+      "A5S1",
+      "A5S2",
+      "A5S3"
+    ],
+    "distinct_ripple_scenes": 3,
+    "clue_scene_ids": [
+      "A5S1",
+      "A5S2",
+      "A5S3",
+      "A5S3",
+      "A3S3"
+    ],
+    "anchor_scene_ids": [
+      "A5S3",
+      "A5S2"
+    ]
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "title": "Romeo receives the Friar's letter before buying poison",
+  "hook": "What if Romeo received Friar Lawrence's letter before buying the poison?",
+  "split": {
+    "scene_id": "A5S1",
+    "original": "Balthasar tells Romeo that Juliet is dead, and Romeo resolves to return to Verona. Before he can buy poison from the apothecary, the Friar's letter reaches him and explains that Juliet is only sleeping.",
+    "alternate": "Romeo reads the letter before he reaches the apothecary, so he does not buy the poison. He still rides back to Verona, but now to meet Juliet at her waking instead of to die beside her.",
+    "why_this_moment": "A5S1 is where Romeo first hears the false news and first thinks of the apothecary. A letter arriving after the news but before the poison is the smallest change that can redirect his intent."
+  },
+  "unchanged_anchors": [
+    {
+      "scene_id": "A4S1",
+      "event": "Juliet has already taken the Friar's sleeping potion and been laid in the Capulet tomb.",
+      "reason": "The letter changes only Romeo's knowledge in Mantua. It cannot undo the potion already in Juliet's body, its two-and-forty-hour duration, or the burial that followed."
+    },
+    {
+      "scene_id": "A3S1",
+      "event": "Romeo remains banished from Verona for killing Tybalt.",
+      "reason": "The letter does not reverse Prince Escalus's sentence. Romeo's return to the tomb is still unlawful, so any reunion must be secret and followed by flight."
+    },
+    {
+      "scene_id": "A5S3",
+      "event": "Paris comes to the Capulet monument with flowers.",
+      "reason": "Paris's grief for Juliet is independent of Romeo's letter. He believes she is dead and keeps his vigil at the tomb, so Romeo still finds an armed and grieving rival there."
+    },
+    {
+      "scene_id": "A4S5",
+      "event": "The Capulets and Nurse believe Juliet is dead.",
+      "reason": "The household has already mourned her as dead. A later disappearance of her body would be a scandal and a grave-robbing accusation, not an ordinary elopement."
+    }
+  ],
+  "ripples": [
+    {
+      "scene_id": "A5S1",
+      "original_event": "Romeo remembers an apothecary and buys poison.",
+      "alternate_event": "Romeo reads the letter and does not go to the apothecary.",
+      "status": "changed",
+      "causal_chain": [
+        "Balthasar has already told Romeo that Juliet lies in the Capulet monument.",
+        "The letter, sent under the plan of A4S1 and described as urgent in A5S2, says Juliet is not truly dead but will wake.",
+        "Romeo's purpose changes from joining her in death to reaching her before she wakes.",
+        "Because he never buys the poison, he arrives at the tomb alive and without a ready means of suicide."
+      ],
+      "evidence_scene_ids": [
+        "A5S1",
+        "A4S1",
+        "A5S2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "scene_id": "A5S2",
+      "original_event": "Friar John returns the undelivered letter, and Friar Lawrence goes to the monument alone.",
+      "alternate_event": "Friar Lawrence believes Romeo has been warned and goes to the monument expecting a rescue.",
+      "status": "changed",
+      "causal_chain": [
+        "In A5S2 Lawrence treats the failed letter as a disaster because Romeo may not know the plan.",
+        "If the letter reached Romeo, Lawrence has no returned letter warning him that Romeo is ignorant.",
+        "He still goes to the tomb at the waking hour with his crow and spade, because he must be there when Juliet wakes.",
+        "He therefore arrives expecting to find Romeo and Juliet alive, not Romeo dead."
+      ],
+      "evidence_scene_ids": [
+        "A5S2",
+        "A4S1",
+        "A5S3"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "scene_id": "A5S3",
+      "original_event": "Romeo breaks open the tomb, and Paris challenges him.",
+      "alternate_event": "Romeo still finds Paris at the tomb, but now tries to avoid killing him by explaining that Juliet lives.",
+      "status": "changed",
+      "causal_chain": [
+        "Paris is already at the monument with flowers, believing Juliet dead.",
+        "Romeo must still enter the tomb to reach Juliet before or at her waking.",
+        "Paris knows Romeo only as a banished Montague and a condemned man, so Romeo's claim that Juliet is alive sounds like madness or desecration.",
+        "Paris draws, and Romeo is forced into a fight he did not come to seek."
+      ],
+      "evidence_scene_ids": [
+        "A5S3",
+        "A3S1",
+        "A5S1"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "scene_id": "A5S3",
+      "original_event": "Romeo kills Paris before entering the tomb.",
+      "alternate_event": "The fight still ends with Paris dead, and Paris's Page still runs for the watch.",
+      "status": "changed",
+      "causal_chain": [
+        "Romeo is no longer suicidal, but he is armed and has already killed Tybalt.",
+        "Paris attacks him in the dark churchyard, and Romeo has no time to prove the Friar's plan.",
+        "The Page sees the fight and calls the watch, so the lovers' escape is now on a legal clock."
+      ],
+      "evidence_scene_ids": [
+        "A5S3",
+        "A3S1"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "scene_id": "A5S3",
+      "original_event": "Juliet wakes to find Romeo dead and kills herself with his dagger.",
+      "alternate_event": "Juliet wakes to find Romeo alive, and the dagger-suicide is removed.",
+      "status": "changed",
+      "causal_chain": [
+        "The potion's duration is fixed by A4S1 and Lawrence's timing in A5S2.",
+        "Without the poison, Romeo has not died before Juliet stirs.",
+        "The Friar finds two living lovers instead of two bodies, and urges immediate flight from the approaching watch."
+      ],
+      "evidence_scene_ids": [
+        "A5S3",
+        "A4S1",
+        "A5S2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "scene_id": "A5S3",
+      "original_event": "The Prince and the families discover the dead lovers and reconcile over their bodies.",
+      "alternate_event": "The tomb is discovered with Paris dead, Juliet missing, and the Friar's story of a secret marriage and fake death.",
+      "status": "changed",
+      "causal_chain": [
+        "The watch is already coming because of Paris's Page.",
+        "Friar Lawrence, old and compromised, is likely caught or left behind to confess.",
+        "Capulet and Montague do not see the two dead children whose loss prompts the final handshake and gold statues.",
+        "Instead they face a public scandal: a living Juliet, a banished Romeo, and a dead Paris."
+      ],
+      "evidence_scene_ids": [
+        "A5S3",
+        "A5S2",
+        "A3S1"
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "overlooked_clues": [
+    {
+      "scene_id": "A5S2",
+      "clue": "Friar John says the searchers, suspecting plague, 'Seal'd up the doors' and would not let him out.",
+      "why_it_matters": "The letter's failure is not mere lateness. For Romeo to receive it, the alternate must route it around the quarantine or send it earlier by another carrier; otherwise the deviation is doing hidden work."
+    },
+    {
+      "scene_id": "A5S1",
+      "clue": "Romeo's dream: 'I dreamt my lady came and found me dead... And breath'd such life with kisses in my lips.'",
+      "why_it_matters": "It is an inverted prefiguration. In the alternate, Juliet finds Romeo alive, not dead, which supports the tomb-awakening branch."
+    },
+    {
+      "scene_id": "A5S3",
+      "clue": "Paris's Page cries, 'O lord, they fight! I will go call the watch.'",
+      "why_it_matters": "Even if Romeo tries to spare Paris, the Page starts the legal pursuit. The escape is constrained by the watch, not only by the duel."
+    },
+    {
+      "scene_id": "A3S5",
+      "clue": "Lady Capulet says she will send poison to Romeo in Mantua: 'Shall give him such an unaccustom'd dram.'",
+      "why_it_matters": "If Romeo survives and hides in Mantua, an earlier revenge plot remains live. Reunion is not automatically safety."
+    }
+  ],
+  "alternate_ending": "Juliet wakes to a living Romeo. They flee Verona together, but Paris lies dead and the watch is raised. Friar Lawrence is taken and confesses the sleeping potion and secret marriage; the Prince and the two houses learn that Juliet lived and eloped with a banished Montague. Romeo and Juliet reach Mantua, but they are exiles rather than reconciled heirs: Romeo is still condemned for Tybalt and now for Paris, Juliet is legally dead or disowned to Capulet, and the feud is not ended by the canon double funeral. A shamed, cold truce may follow, while Lady Capulet's earlier plan to poison Romeo in Mantua remains a lurking danger. Confidence: medium, because the escape depends on how quickly the watch closes in after Paris's Page acts.",
+  "_meta": {
+    "model": "subq-savant-1.4",
+    "reasoning_effort": "default (high)",
+    "elapsed_s": 316.74,
+    "prompt_tokens": 39937,
+    "completion_tokens": 15625,
+    "total_tokens": 55562
+  },
+  "_mode": "full-default"
+}

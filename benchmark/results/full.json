@@ -1,0 +1,147 @@
+{
+  "title": "The Letter Before the Poison",
+  "hook": "One courier gets through, and Romeo learns that Juliet's death is a borrowed sleep.",
+  "split": {
+    "scene_id": "A5S1",
+    "original": "Balthasar tells Romeo that Juliet is dead, and Romeo goes to the apothecary for poison.",
+    "alternate": "Friar Lawrence's letter reaches Romeo before he reaches the apothecary.",
+    "why_this_moment": "The letter only matters if Romeo has already heard Balthasar's false report but has not yet acted on it."
+  },
+  "unchanged_anchors": [
+    {
+      "scene_id": "A5S3",
+      "event": "Paris still keeps a night vigil at the Capulet monument.",
+      "reason": "Paris believes Juliet is dead and is mourning her; this was established by the funeral in [A4S5] and does not depend on Romeo's poison."
+    },
+    {
+      "scene_id": "A5S3",
+      "event": "Balthasar still hides nearby instead of obeying Romeo fully.",
+      "reason": "Romeo still threatens him savagely in [A5S3], and Balthasar's fear is of Romeo's manner, not of the poison."
+    }
+  ],
+  "ripples": [
+    {
+      "scene_id": "A5S1",
+      "original_event": "Romeo buys poison from the Apothecary.",
+      "alternate_event": "Romeo does not buy poison; he reads that Juliet is drugged, will wake, and is to be taken to Mantua.",
+      "status": "changed",
+      "causal_chain": [
+        "Balthasar has just said Juliet's body sleeps in the Capulet monument [A5S1].",
+        "The letter explains the sleeping-potion plan and says Lawrence will meet him at the vault [A4S1][A5S2].",
+        "Romeo's despair becomes a rescue plan, so the Apothecary scene never happens."
+      ],
+      "evidence_scene_ids": [
+        "A5S1",
+        "A4S1",
+        "A5S2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "scene_id": "A5S2",
+      "original_event": "Friar Lawrence learns his letter never reached Romeo and goes alone to the monument.",
+      "alternate_event": "Friar Lawrence may still not know that a copy reached Romeo, so he still goes to the vault with crow and spade, expecting to find Juliet waking without Romeo.",
+      "status": "changed",
+      "causal_chain": [
+        "Friar John's quarantine delayed the original messenger [A5S2].",
+        "A delivered copy does not automatically inform Lawrence.",
+        "Lawrence's fallback plan in [A5S2] still sends him to the monument, creating an asymmetric meeting: Romeo expects an ally, Lawrence does not expect Romeo."
+      ],
+      "evidence_scene_ids": [
+        "A5S2"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "scene_id": "A5S3",
+      "original_event": "Paris confronts Romeo at the tomb.",
+      "alternate_event": "Paris still confronts Romeo at the tomb, because he still believes Juliet is dead.",
+      "status": "changed",
+      "causal_chain": [
+        "Paris's vigil is motivated by grief and love, not by Romeo's actions [A5S3].",
+        "He recognizes Romeo and remembers Tybalt's death [A3S1][A5S3].",
+        "Romeo's letter does not clear him of that accusation in Paris's eyes."
+      ],
+      "evidence_scene_ids": [
+        "A5S3",
+        "A3S1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "scene_id": "A5S3",
+      "original_event": "Romeo fights and kills Paris.",
+      "alternate_event": "Romeo tries harder to avoid killing Paris; the likelier branch is a wounding or disarming rather than a death-blow.",
+      "status": "changed",
+      "causal_chain": [
+        "Knowing Juliet is alive gives Romeo a reason not to add another killing [A5S3].",
+        "But Paris presses the attack and blocks the tomb entrance [A5S3].",
+        "The page may still run for the watch once weapons are drawn [A5S3]."
+      ],
+      "evidence_scene_ids": [
+        "A5S3"
+      ],
+      "confidence": "low"
+    },
+    {
+      "scene_id": "A5S3",
+      "original_event": "Juliet wakes to find Romeo dead and stabs herself.",
+      "alternate_event": "Juliet wakes to find Romeo alive; there is no poison cup and no need for the dagger.",
+      "status": "changed",
+      "causal_chain": [
+        "Romeo has not drunk poison [A5S1].",
+        "The potion's sleep ends as Friar Lawrence said it would [A4S1].",
+        "The approaching watch and Lawrence's urging force a hurried escape instead of a suicide scene [A5S3]."
+      ],
+      "evidence_scene_ids": [
+        "A5S3",
+        "A4S1",
+        "A5S1"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "scene_id": "A5S3",
+      "original_event": "The watch finds Romeo, Juliet, and Paris dead, and arrests Balthasar and Lawrence.",
+      "alternate_event": "The watch finds Paris wounded, the tomb open, and Juliet gone; Balthasar and Lawrence are detained and questioned.",
+      "status": "changed",
+      "causal_chain": [
+        "The page's alarm still brings the watch if there is a struggle [A5S3].",
+        "Balthasar's hiding place and Lawrence's arrival put both in the churchyard [A5S3][A5S2].",
+        "The absence of bodies changes the investigation from a double suicide to an escape and possible assault."
+      ],
+      "evidence_scene_ids": [
+        "A5S3",
+        "A5S2"
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "overlooked_clues": [
+    {
+      "scene_id": "A4S1",
+      "clue": "Friar Lawrence says, 'And hither shall he come, and he and I / Will watch thy waking, and that very night / Shall Romeo bear thee hence to Mantua.'",
+      "why_it_matters": "Romeo will expect Lawrence at the vault. If Lawrence is delayed or caught, Romeo may wait when he should flee."
+    },
+    {
+      "scene_id": "A4S2",
+      "clue": "Capulet moves the wedding to the next morning: 'I’ll have this knot knit up tomorrow morning.'",
+      "why_it_matters": "The potion and letter timing are compressed, making it plausible that Romeo arrives while Paris is still keeping vigil."
+    },
+    {
+      "scene_id": "A5S2",
+      "clue": "Friar Lawrence says, 'Within this three hours will fair Juliet wake,' and plans to keep her at his cell if Romeo never got word.",
+      "why_it_matters": "Even in the alternate timeline Lawrence has an independent reason to go to the vault, so he can still arrive as helper, witness, or captive."
+    }
+  ],
+  "alternate_ending": "Romeo and Juliet escape Verona in the confusion and reach Mantua as exiles. Paris survives, wounded, and Friar Lawrence is arrested; under questioning he confesses the secret marriage and the sleeping potion. The Prince is left with a public scandal rather than two fresh corpses: Capulet and Montague are forced into an uneasy truce, but Juliet is legally dead to her family and Romeo remains a banished killer of Tybalt. The lovers live outside Verona, married but cut off from both houses.",
+  "_meta": {
+    "model": "subq-savant-1.4",
+    "reasoning_effort": "low",
+    "elapsed_s": 267.0,
+    "prompt_tokens": 39937,
+    "completion_tokens": 10840,
+    "total_tokens": 50777
+  },
+  "_mode": "full"
+}
