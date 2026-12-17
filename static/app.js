@@ -164,7 +164,7 @@ function sceneChip(id) {
   if (sources) {
     const source = sources[id];
     if (!source || !/^https:\/\/en\.wikipedia\.org\/wiki\//.test(source.url)) return `<span>${esc(id)} · unverified</span>`;
-    return `<a class="source-link" href="${esc(source.url)}" target="_blank" rel="noopener noreferrer">${esc(id)} · ${esc(source.title)} ↗</a>`;
+    return `<a class="source-link" href="${esc(source.url)}" target="_blank" rel="noopener noreferrer" title="Wikipedia · ${esc(source.title)}"><span class="ref-id">[${esc(id.slice(1))}]</span> ${esc(source.title)}<span aria-hidden="true"> ↗</span></a>`;
   }
   const meta = SCENES.get(id);
   if (!meta) return `<span>${esc(id)} · unverified</span>`;
@@ -184,17 +184,16 @@ function renderResult(d) {
   const split = d.split || {};
   $("resultTitle").textContent = d.title || "An alternate timeline";
   $("resultHook").textContent = d.hook || "";
-  $("resultEyebrow").textContent = "ALTERNATE TIMELINE · " + (d._request?.deviation || "");
+  const question = d._request?.deviation || "";
+  $("resultEyebrow").textContent = question && question !== d.title ? question : "Alternate timeline";
 
   const meta = [];
   const m = d._meta || {};
-  if (m.model) meta.push("model: " + m.model);
-  if (m.elapsed_s) meta.push(m.elapsed_s + "s");
-  if (m.prompt_tokens) meta.push(m.prompt_tokens.toLocaleString() + " prompt tokens");
-  if (m.completion_tokens) meta.push(m.completion_tokens.toLocaleString() + " output tokens");
-  meta.push(sources ? `${Object.keys(sources).length} Wikipedia articles · ${m.source_words.toLocaleString()} words` : "1 request · full script");
+  meta.push(sources ? `${Object.keys(sources).length} Wikipedia articles · ${m.source_words.toLocaleString()} words` : "Full script · 24 scenes");
+  if (m.prompt_tokens) meta.push(m.prompt_tokens.toLocaleString() + " input tokens");
+  if (m.elapsed_s) meta.push(`${Math.round(m.elapsed_s)}s analysis`);
   const invalid = d._validation?.invalid_citations || [];
-  meta.push(invalid.length ? `${invalid.length} unverified citation(s)` : "reference IDs checked");
+  if (invalid.length) meta.push(`${invalid.length} unverified citation(s)`);
   $("resultMeta").innerHTML = meta.map((x) => `<span>${esc(x)}</span>`).join("");
 
   $("splitOriginal").textContent = split.original || "";
@@ -208,37 +207,37 @@ function renderResult(d) {
   $("anchorsWrap").classList.toggle("hidden", anchors.length === 0);
   $("anchors").innerHTML = anchors.map((a) => `
     <div class="anchor">
-      <div>${sceneChip(a.scene_id)}</div>
       <p>${esc(a.event)}</p>
       <p class="why">${esc(a.reason)}</p>
+      <div>${sceneChip(a.scene_id)}</div>
     </div>`).join("");
 
   const ripples = d.ripples || [];
-  $("timeline").innerHTML = ripples.map((r) => {
-    const meta = SCENES.get(r.scene_id)?.label || r.scene_id;
+  $("timeline").innerHTML = ripples.map((r, index) => {
+    const topic = sources?.[r.scene_id]?.title || SCENES.get(r.scene_id)?.label || r.scene_id;
     const chain = (r.causal_chain || []).map((c) => `<li>${esc(c)}</li>`).join("");
-    const ev = (r.evidence_scene_ids || []).map(sceneChip).join("");
+    const ev = [...new Set([r.scene_id, ...(r.evidence_scene_ids || [])])].map(sceneChip).join("");
     return `
     <article class="ripple-card" data-status="${esc(r.status)}">
       <div class="ripple-head">
-        ${sceneChip(r.scene_id)}
-        <span class="status ${esc(r.status)}">${esc(r.status.replace("_", " "))}</span>
-        <span class="conf ${esc(r.confidence)}">confidence: ${esc(r.confidence)}</span>
+        <span class="step">${String(index + 1).padStart(2, "0")}</span>
+        <h4>${esc(topic)}</h4>
+        <span class="conf ${esc(r.confidence)}">${esc(r.confidence)} confidence</span>
       </div>
       <div class="compare">
-        <div class="orig"><span class="mini-label">ORIGINAL · ${esc(meta)}</span><p>${esc(r.original_event)}</p></div>
+        <div class="orig"><span class="mini-label">${sources ? "BASELINE" : "ORIGINAL"}</span><p>${esc(r.original_event)}</p></div>
         <div class="alt"><span class="mini-label alt">ALTERNATE</span><p>${esc(r.alternate_event)}</p></div>
       </div>
-      ${chain ? `<ul class="chain">${chain}</ul>` : ""}
-      ${ev ? `<div class="evidence"><span>${sources ? "Sources:" : "Evidence in script:"}</span>${ev}</div>` : ""}
+      ${chain ? `<details class="reasoning"><summary>Why this changes</summary><ol class="chain">${chain}</ol></details>` : ""}
+      ${ev ? `<div class="evidence"><span>${sources ? "Sources" : "Scenes"}</span>${ev}</div>` : ""}
     </article>`;
   }).join("");
 
   $("clues").innerHTML = (d.overlooked_clues || []).map((c) => `
     <div class="clue">
-      ${sceneChip(c.scene_id)}
       <div class="q">${esc(c.clue)}</div>
       <p>${esc(c.why_it_matters)}</p>
+      ${sceneChip(c.scene_id)}
     </div>`).join("");
   $("ending").textContent = d.alternate_ending || "";
 

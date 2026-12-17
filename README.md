@@ -4,15 +4,17 @@
 
 > Entry for the [SubQ Contextmaxxing Competition](https://subq.ai/contextmax) — Most Viral / Grand Prize.
 
-**[Watch the new 34-second research demo](docs/research-demo.mp4)** · What if the Soviet Union collapsed in 1941?
+**What if the Soviet Union collapsed in 1941?** [Watch the 34-second research walkthrough](docs/research-demo.mp4) (recorded before the timeline redesign).
+
+![Current research timeline with baseline and alternate events, numbered citations and expandable reasoning](docs/timeline.jpeg)
+
+Read the two outcomes side by side, open **Why this changes** for the causal sequence, or follow a numbered citation to its source. On narrow screens the baseline appears directly above its alternate outcome.
 
 **Research** opens by default. Ask a counterfactual about history, science or fiction. Savant first proposes up to ten English Wikipedia article titles. The backend requests those titles with three concurrent requests at most, follows article redirects, skips disambiguation pages and duplicates, and takes up to 32,000 characters per article. With at least three usable articles, Savant reads the collected text together in one analysis request. Open the source list or the links on each ripple to check the baseline. The model may choose weak sources, miss relevant articles or infer the wrong consequences. The app checks reference IDs, not whether an article proves a claim. This is a single encyclopedia, not independent corroboration. Niche questions may fail.
 
 **Live example:** Savant analyzed 49,706 words from 10 articles (67,025 prompt tokens, 4,336 completion tokens, 144.32 seconds for analysis alone). The video replays [that saved response](data/research_demo.json). Use `/?demo=research` to open it locally. For a fresh run, **Rewrite history** uses your SubQ credits. Your question goes to SubQ and generated titles go to Wikimedia. Avoid private details.
 
 **Script** preserves the original experiment. Savant reads the whole play and traces which scenes change and which events survive. Open `/?demo=1` for the saved Shakespeare run.
-
-![The Butterfly Effect result screen](docs/screenshot.jpeg)
 
 ▶ **[Watch the 26-second demo (MP4, silent screen capture)](docs/demo.mp4)** — recorded from the local app using the cached real Savant response. A live full-script run takes about 4–5 minutes; the demo skips that wait.
 
