@@ -170,7 +170,7 @@ async def simulate(full_script: str, deviation: str, split_hint: str | None, tit
             }]
             resp = await client.post(f"{BASE_URL}/chat/completions", json=payload, headers=headers)
         if resp.status_code >= 400:
-            raise RuntimeError(f"Savant API error {resp.status_code}: {resp.text[:600]}")
+            raise RuntimeError(f"Savant API error {resp.status_code}")
         data = resp.json()
     elapsed = time.perf_counter() - started
     content = data["choices"][0]["message"]["content"]

@@ -54,7 +54,7 @@ async function loadExample() {
   hideError();
   try {
     const res = await fetch("/api/demo");
-    if (!res.ok) throw new Error("No finished example saved yet — run a simulation first.");
+    if (!res.ok) throw new Error("The saved example is unavailable.");
     const data = await res.json();
     $("deviation").value = data._request?.deviation || "";
     $("splitScene").value = data._request?.split_scene || "";
@@ -65,12 +65,14 @@ async function loadExample() {
 }
 
 async function run() {
+  if ($("runBtn").disabled) return;
   const deviation = $("deviation").value.trim();
   if (deviation.length < 8) { showError("Describe your deviation first — e.g. “What if the letter arrived in time?”"); return; }
   hideError();
   $("result").classList.add("hidden");
   $("loading").classList.remove("hidden");
   $("runBtn").disabled = true;
+  $("exampleBtn").disabled = true;
   startStages();
   $("runBtn").querySelector(".btn-label").textContent = "Simulating…";
   try {
@@ -81,13 +83,26 @@ async function run() {
     });
     const data = await res.json();
     if (!res.ok) throw new Error(data.detail || ("HTTP " + res.status));
-    renderResult(data);
+    const deadline = Date.now() + 630000;
+    while (Date.now() < deadline) {
+      await new Promise(resolve => setTimeout(resolve, 3000));
+      const poll = await fetch(`/api/simulate/${encodeURIComponent(data.job_id)}`, {
+        cache: "no-store", signal: AbortSignal.timeout(15000),
+      });
+      if (poll.status === 202) continue;
+      const result = await poll.json();
+      if (!poll.ok) throw new Error(result.detail || "Simulation unavailable.");
+      renderResult(result);
+      return;
+    }
+    throw new Error("Simulation timed out.");
   } catch (err) {
     showError("Simulation failed: " + (err.message || err));
   } finally {
     stopStages();
     $("loading").classList.add("hidden");
     $("runBtn").disabled = false;
+    $("exampleBtn").disabled = false;
     $("runBtn").querySelector(".btn-label").textContent = "Rewrite history";
   }
 }
@@ -110,6 +125,7 @@ function hideError() { $("error").classList.add("hidden"); }
 
 function sceneChip(id) {
   const meta = SCENES.get(id);
+  if (!meta) return `<span>${esc(id)} · unverified</span>`;
   const label = meta ? meta.label : id;
   return `<button type="button" class="scene-chip" data-scene="${esc(id)}" title="${esc(label)}">${esc(id)} · ${esc(label)}</button>`;
 }

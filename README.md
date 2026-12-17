@@ -62,6 +62,14 @@ $env:SUBQ_API_KEY = "sk-..."
 
 Open <http://127.0.0.1:8765>.
 
+For the tested Windows x64 CPython 3.12 environment, use `--require-hashes -r requirements-win312.lock` instead of `-r requirements.txt` in the install command. Run offline tests with `.venv\Scripts\python.exe -m unittest discover -s tests -v`.
+
+### Live simulation API
+
+`POST /api/simulate` returns **202** with a `job_id`. Poll `GET /api/simulate/{job_id}` every three seconds: **202** while running, **200** with the timeline, **502** on failure, or **404** after expiry. Treat the URL as private. Results expire 15 minutes after completion. The bundled `/api/demo` example is read-only.
+
+Run **one worker**: jobs and limits live in process memory and reset on restart. Only one simulation runs at a time, with a 10-minute total deadline and three starts per client IP per rolling hour. Busy or rate-limited requests return **429** with `Retry-After`. For public deployments, restrict access to the paid endpoint, trust forwarded IPs only from your proxy, and keep job URLs out of access logs. IP limits alone do not cap total spending.
+
 ### Using a different script
 
 Replace `data/romeo_and_juliet.txt` with another plain-text script in the same Gutenberg format (ALL-CAPS `ACT` / `SCENE` headings). The parser in `app/script_store.py` turns headings into stable `A#S#` scene ids. `data/demo_response.json` is the cached example shown by "See a finished example".
