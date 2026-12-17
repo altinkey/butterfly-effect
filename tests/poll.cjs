@@ -7,7 +7,7 @@ const elements = {};
 const node = () => ({
   classList: {add(){}, remove(){}, toggle(){}},
   querySelector: node, querySelectorAll: () => [], scrollIntoView(){},
-  addEventListener(){}, appendChild(){},
+  addEventListener(){}, appendChild(){}, setAttribute(){}, replaceChildren(){},
 });
 const document = {
   getElementById: id => elements[id] ??= node(),

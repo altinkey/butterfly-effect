@@ -1,0 +1,192 @@
+{
+  "alternate_ending": "A competing outcome is a negotiated stalemate rather than a Nazi victory: if Moscow falls but Stalin's government withdraws east and the Red Army keeps fighting, and if the Western Allies continue Lend-Lease and air/naval pressure, Germany could face a long two-front attrition war it is poorly prepared for. That outcome becomes more likely if Soviet reserves, Siberian transfers, Allied material aid, and occupation resistance remain substantial; it becomes less likely if the central Soviet state capitulates and the Red Army fragments. The sources document the baseline of Soviet resilience and Nazi occupation plans, not a specific 1941 collapse, so this remains speculation.",
+  "hook": "This is a counterfactual branch built from documented 1941 facts. The sources show that Germany expected a quick Soviet collapse, that the Battle of Moscow ended that expectation, and that Nazi occupation plans implied enormous violence. They do not document an actual Soviet collapse in 1941, so every downstream claim is a projection.",
+  "overlooked_clues": [
+    {
+      "clue": "Reserve mobilization and Siberian/Far East transfers",
+      "scene_id": "S6",
+      "why_it_matters": "The Battle of Moscow sources show Stalin transferring divisions, tanks, and aircraft from Siberia and the Far East after learning Japan did not plan to invade. A 1941 collapse scenario must explain why these reserves would fail to sustain some Soviet authority or resistance."
+    },
+    {
+      "clue": "Occupation policy as a resource drain and resistance generator",
+      "scene_id": "S10",
+      "why_it_matters": "Generalplan Ost and the Hunger Plan imply mass killing, deportation, and settlement. Even a defeated Soviet state would leave millions of people, difficult logistics, and likely insurgency, which would consume German manpower rather than free it."
+    }
+  ],
+  "ripples": [
+    {
+      "alternate_event": "Political-military collapse of the central Soviet state by late 1941",
+      "causal_chain": [
+        "Axis forces destroy or encircle large Red Army formations in 1941.",
+        "Moscow is captured or Stalin's government loses control of central communications.",
+        "German planners' pre-invasion expectation of a short campaign appears vindicated.",
+        "Remaining Soviet forces fragment into regional commands or partisan resistance."
+      ],
+      "confidence": "low",
+      "evidence_scene_ids": [
+        "S2",
+        "S6",
+        "S5",
+        "S4"
+      ],
+      "original_event": "Operation Barbarossa began on 22 June 1941; German forces reached Moscow's outskirts but the offensive stopped by 5 December, and the Soviets counteroffensive.",
+      "scene_id": "S2",
+      "status": "changed"
+    },
+    {
+      "alternate_event": "Deeper Nazi occupation and population policy in 1941-1942",
+      "causal_chain": [
+        "A collapsed Soviet state removes the main military obstacle to German occupation in the east.",
+        "Nazi agencies can implement Generalplan Ost and the Hunger Plan more extensively.",
+        "Mass starvation, deportation, and killing follow, but occupation forces face resistance and logistical limits.",
+        "The Holocaust and murder of Soviet prisoners of war continue on an expanded scale."
+      ],
+      "confidence": "medium",
+      "evidence_scene_ids": [
+        "S10",
+        "S2",
+        "S7",
+        "S3"
+      ],
+      "original_event": "Nazi occupation already carried out mass killing, starvation, and the Holocaust in 1941; Generalplan Ost was only partially implemented before German defeat.",
+      "scene_id": "S10",
+      "status": "changed"
+    },
+    {
+      "alternate_event": "Axis strategic concentration against Britain and the Western Allies, 1942-1943",
+      "causal_chain": [
+        "With the Eastern Front no longer a major land war, Germany can shift manpower and air power westward.",
+        "Lend-Lease to the USSR becomes irrelevant or is redirected, reducing Soviet sustainment.",
+        "Japan's neutrality toward the USSR may be reconsidered, though the 1941 neutrality pact is documented.",
+        "Axis gains in the Mediterranean or air war become more plausible, but occupation duty and Allied production remain constraints."
+      ],
+      "confidence": "low",
+      "evidence_scene_ids": [
+        "S9",
+        "S3",
+        "S5",
+        "S7",
+        "S8"
+      ],
+      "original_event": "The Soviet Union stayed in the war; Lend-Lease supplied trucks, food, metals, fuel, and rail equipment; Stalingrad and Kursk turned the Eastern Front.",
+      "scene_id": "S3",
+      "status": "changed"
+    },
+    {
+      "alternate_event": "Longer Nazi survival and possible hegemony in Europe, 1943-1945",
+      "causal_chain": [
+        "Without the Red Army advancing from the east, Germany avoids the 1944-45 eastern offensives and the Battle of Berlin.",
+        "The Western Allies still mount bombing, naval, and eventually land campaigns.",
+        "Occupation of vast eastern territory drains German forces and invites insurgency.",
+        "At minimum, the war in Europe lasts longer; at maximum, Germany secures a negotiated peace or partial hegemony."
+      ],
+      "confidence": "low",
+      "evidence_scene_ids": [
+        "S7",
+        "S8",
+        "S3",
+        "S10"
+      ],
+      "original_event": "Nazi Germany was conquered from east and west and capitulated in May 1945; the Red Army captured Berlin.",
+      "scene_id": "S7",
+      "status": "changed"
+    },
+    {
+      "alternate_event": "Postwar order without a Soviet superpower, 1945-1950s",
+      "causal_chain": [
+        "No Soviet victory means no Red Army occupation of Eastern Europe and no Eastern Bloc as documented.",
+        "If Nazi Germany is later defeated by the Western Allies, Russia may be fragmented or occupied.",
+        "If Germany wins or negotiates, Generalplan Ost settlement and population policies shape Europe.",
+        "The Cold War as a US-Soviet rivalry would not occur in the documented form; decolonization and European reconstruction take different shapes."
+      ],
+      "confidence": "low",
+      "evidence_scene_ids": [
+        "S1",
+        "S7",
+        "S10",
+        "S9"
+      ],
+      "original_event": "The Soviet Union emerged as a superpower, consolidated satellite states, and entered the Cold War with the United States.",
+      "scene_id": "S1",
+      "status": "changed"
+    }
+  ],
+  "split": {
+    "alternate": "Soviet state collapses in 1941",
+    "original": "Soviet state survives 1941 and later defeats Germany",
+    "scene_id": "S2",
+    "why_this_moment": "The branch point is Operation Barbarossa because the sources document both the German expectation of a quick Soviet collapse and the actual failure of the German offensive at Moscow. A 1941 collapse requires a change in that baseline, not a documented event."
+  },
+  "title": "What if the Soviet Union collapsed in 1941?",
+  "unchanged_anchors": [
+    {
+      "event": "Japan remained neutral toward the USSR under the 1941 pact in the sources' baseline.",
+      "reason": "A Soviet collapse does not automatically end that pact, though it could change Japanese incentives.",
+      "scene_id": "S5"
+    },
+    {
+      "event": "The United States enacted Lend-Lease in March 1941.",
+      "reason": "The program's existence is independent of the Soviet collapse, though its recipients and scale would change.",
+      "scene_id": "S9"
+    }
+  ],
+  "_meta": {
+    "model": "subq-savant-1.4",
+    "reasoning_effort": "low",
+    "elapsed_s": 144.32,
+    "prompt_tokens": 67025,
+    "completion_tokens": 4336,
+    "total_tokens": 71361,
+    "source_words": 49706
+  },
+  "_sources": {
+    "S1": {
+      "title": "Soviet Union",
+      "url": "https://en.wikipedia.org/wiki/Soviet_Union"
+    },
+    "S2": {
+      "title": "Operation Barbarossa",
+      "url": "https://en.wikipedia.org/wiki/Operation_Barbarossa"
+    },
+    "S3": {
+      "title": "Eastern Front (World War II)",
+      "url": "https://en.wikipedia.org/wiki/Eastern_Front_%28World_War_II%29"
+    },
+    "S4": {
+      "title": "Joseph Stalin",
+      "url": "https://en.wikipedia.org/wiki/Joseph_Stalin"
+    },
+    "S5": {
+      "title": "Red Army",
+      "url": "https://en.wikipedia.org/wiki/Red_Army"
+    },
+    "S6": {
+      "title": "Battle of Moscow",
+      "url": "https://en.wikipedia.org/wiki/Battle_of_Moscow"
+    },
+    "S7": {
+      "title": "Nazi Germany",
+      "url": "https://en.wikipedia.org/wiki/Nazi_Germany"
+    },
+    "S8": {
+      "title": "Wehrmacht",
+      "url": "https://en.wikipedia.org/wiki/Wehrmacht"
+    },
+    "S9": {
+      "title": "Lend-Lease",
+      "url": "https://en.wikipedia.org/wiki/Lend-Lease"
+    },
+    "S10": {
+      "title": "Generalplan Ost",
+      "url": "https://en.wikipedia.org/wiki/Generalplan_Ost"
+    }
+  },
+  "_validation": {
+    "invalid_citations": [],
+    "citations_checked": true
+  },
+  "_request": {
+    "mode": "research",
+    "deviation": "What if the Soviet Union collapsed in 1941?"
+  }
+}

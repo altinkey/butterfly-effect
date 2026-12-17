@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>The Butterfly Effect — Change one moment. Rewrite everything.</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A6%8B%3C/text%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="/static/style.css" />
+  <link rel="stylesheet" href="/static/style.css?v=research2" />
 </head>
 <body>
   <div class="grain"></div>
@@ -19,10 +19,10 @@
 
   <main>
     <section class="hero">
-      <p class="eyebrow">A story simulation engine</p>
+      <p class="eyebrow" id="modeLabel">Counterfactual research</p>
       <h1>Change one moment.<br /><em>Rewrite everything.</em></h1>
-      <p class="lede">Give Savant an entire script and one &ldquo;what if&rdquo;. It traces the consequences scene by scene &mdash; and shows you the earlier clues you never noticed.</p>
-      <div class="stats" id="storyStats">
+      <p class="lede" id="intro">Ask a “what if” about history, science or fiction. Follow the consequences and inspect the sources behind each turn.</p>
+      <div class="stats hidden" id="storyStats">
         <div class="stat"><b id="statScenes">&mdash;</b><span>scenes</span></div>
         <div class="stat"><b id="statWords">&mdash;</b><span>words read in one request</span></div>
         <div class="stat"><b>4M</b><span>token context window</span></div>
@@ -31,19 +31,23 @@
     </section>
 
     <section class="composer">
+      <div class="modes" role="group" aria-label="Simulation mode">
+        <button id="researchMode" type="button" aria-pressed="true">Research</button>
+        <button id="scriptMode" type="button" aria-pressed="false">Script · Romeo and Juliet</button>
+      </div>
       <label for="deviation">Your deviation</label>
       <div class="composer-row">
-        <input id="deviation" type="text" maxlength="600" autocomplete="off"
-          placeholder="What if Romeo received Friar Lawrence’s letter before buying the poison?" />
+        <input id="deviation" type="text" maxlength="600" autocomplete="off" aria-label="Your what-if question"
+          placeholder="What if the Soviet Union collapsed in 1941?" />
         <button id="runBtn" type="button"><span class="btn-label">Rewrite history</span><span class="btn-arrow">→</span></button>
       </div>
       <div class="presets" id="presets"></div>
       <button type="button" id="exampleBtn" class="example-btn">▶ See a finished example</button>
-      <div class="controls">
+      <div class="controls hidden" id="sceneControls">
         <label for="splitScene">Hint: where does the timeline split?</label>
         <select id="splitScene"><option value="">Let Savant decide</option></select>
       </div>
-      <p class="hint" id="hint">Savant reads the complete script in a single request &mdash; no chunking, no retrieval.</p>
+      <p class="hint" id="hint">Savant plans the research. Topic titles go to English Wikipedia. Avoid private details.</p>
     </section>
 
     <section id="loading" class="loading hidden" aria-live="polite">
@@ -65,6 +69,10 @@
         <h2 id="resultTitle"></h2>
         <p class="hook" id="resultHook"></p>
         <div class="meta-row" id="resultMeta"></div>
+        <details id="reading" class="hidden">
+          <summary id="readingLabel">Research sources</summary>
+          <div id="sourceList"></div>
+        </details>
       </div>
 
       <div class="split-panel" id="splitPanel">
@@ -87,7 +95,7 @@
 
       <div class="timeline-head">
         <h3><span class="dot ripple"></span>The ripple effect</h3>
-        <p class="muted">Click any scene reference to read the original script.</p>
+        <p class="muted" id="evidenceHint">Open a reference to inspect the evidence.</p>
       </div>
       <div class="timeline" id="timeline"></div>
 
@@ -104,8 +112,8 @@
   </main>
 
   <footer>
-    <span>Savant reads the full script once per question. Alternate events are simulated, not canon.</span>
-    <span>Romeo and Juliet &mdash; Project Gutenberg #1513 (public domain).</span>
+    <span>Alternate outcomes are speculative. Check factual claims against the linked evidence.</span>
+    <span>Wikipedia contributors · Project Gutenberg #1513</span>
   </footer>
 
   <div class="modal hidden" id="sceneModal" role="dialog" aria-modal="true">
@@ -116,6 +124,6 @@
     </div>
   </div>
 
-  <script src="/static/app.js"></script>
+  <script src="/static/app.js?v=research2"></script>
 </body>
 </html>

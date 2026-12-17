@@ -10,9 +10,36 @@ const PRESETS = [
 
 let SCENES = new Map();
 let loadingTimer = null;
+let research = true;
+let sources = null;
+const QUESTIONS = [
+  "What if the Soviet Union collapsed in 1941?",
+  "What if Earth had no Moon?",
+  "What if the printing press arrived 200 years later?",
+];
+
+function setMode(value) {
+  research = value;
+  $("researchMode").setAttribute("aria-pressed", String(value));
+  $("scriptMode").setAttribute("aria-pressed", String(!value));
+  $("storyStats").classList.toggle("hidden", value);
+  $("sceneControls").classList.toggle("hidden", value);
+  $("modeLabel").textContent = value ? "Counterfactual research" : "Full-script simulation";
+  $("intro").textContent = value ? "Ask a “what if” about history, science or fiction. Follow the consequences and inspect the sources behind each turn." : "Savant reads every scene of Romeo and Juliet together, then traces the consequences of your change.";
+  $("hint").textContent = value ? "Savant plans the research. Topic titles go to English Wikipedia. Avoid private details." : "All 24 scenes in one Savant request.";
+  $("deviation").value = "";
+  $("deviation").placeholder = (value ? QUESTIONS : PRESETS)[0];
+  $("result").classList.add("hidden");
+  $("exampleBtn").textContent = value ? "▶ Explore saved WWII simulation" : "▶ See a finished example";
+  hideError();
+  renderPresets();
+}
 
 async function init() {
-  renderPresets();
+  const query = new URLSearchParams(location.search);
+  setMode(query.get("demo") !== "1" && query.get("mode") !== "script");
+  $("researchMode").addEventListener("click", () => setMode(true));
+  $("scriptMode").addEventListener("click", () => setMode(false));
   try {
     const res = await fetch("/api/story");
     const story = await res.json();
@@ -35,12 +62,13 @@ async function init() {
   $("modalClose").addEventListener("click", closeModal);
   $("sceneModal").addEventListener("click", (e) => { if (e.target.id === "sceneModal") closeModal(); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
-  if (new URLSearchParams(location.search).get("demo") === "1") loadExample();
+  if (query.get("demo")) loadExample();
 }
 
 function renderPresets() {
   const wrap = $("presets");
-  for (const text of PRESETS) {
+  wrap.replaceChildren();
+  for (const text of (research ? QUESTIONS : PRESETS)) {
     const b = document.createElement("button");
     b.type = "button";
     b.className = "preset";
@@ -52,10 +80,12 @@ function renderPresets() {
 
 async function loadExample() {
   hideError();
+  const mode = research;
   try {
-    const res = await fetch("/api/demo");
+    const res = await fetch(mode ? "/api/demo?mode=research" : "/api/demo");
     if (!res.ok) throw new Error("The saved example is unavailable.");
     const data = await res.json();
+    if (mode !== research || $("runBtn").disabled) return;
     $("deviation").value = data._request?.deviation || "";
     $("splitScene").value = data._request?.split_scene || "";
     renderResult(data);
@@ -73,24 +103,30 @@ async function run() {
   $("loading").classList.remove("hidden");
   $("runBtn").disabled = true;
   $("exampleBtn").disabled = true;
-  startStages();
+  $("researchMode").disabled = $("scriptMode").disabled = true;
+  $("loadingTitle").textContent = research ? "Starting research…" : "Savant is reading the whole script…";
+  $("stages").classList.toggle("hidden", research);
+  if (!research) startStages();
   $("runBtn").querySelector(".btn-label").textContent = "Simulating…";
   try {
     const res = await fetch("/api/simulate", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ deviation, split_scene: $("splitScene").value || null }),
+      body: JSON.stringify({ deviation, mode: research ? "research" : "script", split_scene: research ? null : $("splitScene").value || null }),
     });
     const data = await res.json();
     if (!res.ok) throw new Error(data.detail || ("HTTP " + res.status));
-    const deadline = Date.now() + 630000;
+    const deadline = Date.now() + (research ? 930000 : 630000);
     while (Date.now() < deadline) {
       await new Promise(resolve => setTimeout(resolve, 3000));
       const poll = await fetch(`/api/simulate/${encodeURIComponent(data.job_id)}`, {
         cache: "no-store", signal: AbortSignal.timeout(15000),
       });
-      if (poll.status === 202) continue;
       const result = await poll.json();
+      if (poll.status === 202) {
+        if (research && result.stage) $("loadingTitle").textContent = result.stage;
+        continue;
+      }
       if (!poll.ok) throw new Error(result.detail || "Simulation unavailable.");
       renderResult(result);
       return;
@@ -103,6 +139,7 @@ async function run() {
     $("loading").classList.add("hidden");
     $("runBtn").disabled = false;
     $("exampleBtn").disabled = false;
+    $("researchMode").disabled = $("scriptMode").disabled = false;
     $("runBtn").querySelector(".btn-label").textContent = "Rewrite history";
   }
 }
@@ -124,6 +161,11 @@ function showError(msg) { const el = $("error"); el.textContent = msg; el.classL
 function hideError() { $("error").classList.add("hidden"); }
 
 function sceneChip(id) {
+  if (sources) {
+    const source = sources[id];
+    if (!source || !/^https:\/\/en\.wikipedia\.org\/wiki\//.test(source.url)) return `<span>${esc(id)} · unverified</span>`;
+    return `<a class="source-link" href="${esc(source.url)}" target="_blank" rel="noopener noreferrer">${esc(id)} · ${esc(source.title)} ↗</a>`;
+  }
   const meta = SCENES.get(id);
   if (!meta) return `<span>${esc(id)} · unverified</span>`;
   const label = meta ? meta.label : id;
@@ -131,6 +173,14 @@ function sceneChip(id) {
 }
 
 function renderResult(d) {
+  sources = d._sources || null;
+  $("reading").classList.toggle("hidden", !sources);
+  $("reading").open = false;
+  if (sources) {
+    $("readingLabel").textContent = `Explore all ${Object.keys(sources).length} research sources`;
+    $("sourceList").innerHTML = Object.keys(sources).map(sceneChip).join("");
+  }
+  $("evidenceHint").textContent = sources ? "Open a source to check the baseline facts." : "Click any scene reference to read the original script.";
   const split = d.split || {};
   $("resultTitle").textContent = d.title || "An alternate timeline";
   $("resultHook").textContent = d.hook || "";
@@ -142,16 +192,17 @@ function renderResult(d) {
   if (m.elapsed_s) meta.push(m.elapsed_s + "s");
   if (m.prompt_tokens) meta.push(m.prompt_tokens.toLocaleString() + " prompt tokens");
   if (m.completion_tokens) meta.push(m.completion_tokens.toLocaleString() + " output tokens");
-  meta.push("1 request · full script");
+  meta.push(sources ? `${Object.keys(sources).length} Wikipedia articles · ${m.source_words.toLocaleString()} words` : "1 request · full script");
   const invalid = d._validation?.invalid_citations || [];
-  meta.push(invalid.length ? `${invalid.length} unverified citation(s)` : "all citations verified");
+  meta.push(invalid.length ? `${invalid.length} unverified citation(s)` : "reference IDs checked");
   $("resultMeta").innerHTML = meta.map((x) => `<span>${esc(x)}</span>`).join("");
 
   $("splitOriginal").textContent = split.original || "";
   $("splitAlternate").textContent = split.alternate || "";
   $("splitWhy").textContent = split.why_this_moment || "";
   const smeta = SCENES.get(split.scene_id);
-  $("splitSceneLabel").textContent = smeta ? smeta.label + " · " + split.scene_id : split.scene_id || "";
+  if (sources) $("splitSceneLabel").innerHTML = sceneChip(split.scene_id);
+  else $("splitSceneLabel").textContent = smeta ? smeta.label + " · " + split.scene_id : split.scene_id || "";
 
   const anchors = d.unchanged_anchors || [];
   $("anchorsWrap").classList.toggle("hidden", anchors.length === 0);
@@ -179,7 +230,7 @@ function renderResult(d) {
         <div class="alt"><span class="mini-label alt">ALTERNATE</span><p>${esc(r.alternate_event)}</p></div>
       </div>
       ${chain ? `<ul class="chain">${chain}</ul>` : ""}
-      ${ev ? `<div class="evidence"><span>Evidence in script:</span>${ev}</div>` : ""}
+      ${ev ? `<div class="evidence"><span>${sources ? "Sources:" : "Evidence in script:"}</span>${ev}</div>` : ""}
     </article>`;
   }).join("");
 

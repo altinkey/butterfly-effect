@@ -6,7 +6,7 @@ from unittest.mock import AsyncMock, patch
 import httpx
 from fastapi.testclient import TestClient
 
-from app import main, savant
+from app import main, research, savant
 
 
 class SimulationTests(unittest.IsolatedAsyncioTestCase):
@@ -36,6 +36,35 @@ class SimulationTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(result["title"], "Test")
         self.assertEqual(post.await_count, 2)
         self.assertNotIn("response_format", post.call_args.kwargs["json"])
+
+    async def test_research_uses_articles_without_play(self):
+        async def fetch(client, title, limit):
+            return title, "Document about " + title
+
+        response = {"_meta": {}, "split": {"scene_id": "S1"},
+                    "ripples": [{"scene_id": "S2", "evidence_scene_ids": ["S3"]}]}
+        request = main.SimulateRequest(mode="research", deviation="What if Earth had no Moon?")
+        main._jobs["test"] = main.Job()
+        with patch.object(research, "plan", return_value=["Earth", "Moon", "Tide"]), \
+                patch.object(research, "article", fetch), \
+                patch.object(savant, "simulate", return_value=response) as simulate:
+            await main._generate("test", request, {})
+        self.assertIn("[S3] Tide", simulate.call_args.args[0])
+        self.assertNotIn("Romeo", simulate.call_args.args[0])
+        self.assertTrue(simulate.call_args.kwargs["research"])
+        self.assertEqual(main._jobs["test"].result["_sources"]["S2"]["url"], "https://en.wikipedia.org/wiki/Moon")
+
+    async def test_research_rejects_duplicate_or_missing_sources(self):
+        with patch.object(research, "plan", return_value=["Moon", "Luna", "Missing"]), \
+                patch.object(research, "article", side_effect=[("Moon", "text"), ("Moon", "text"), None]), \
+                patch.object(savant, "simulate") as simulate:
+            with self.assertRaises(research.InsufficientSources):
+                await research.run("What if Earth had no Moon?")
+            simulate.assert_not_awaited()
+
+    def test_research_rejects_script_hint(self):
+        self.assertEqual(self.client.post("/api/simulate", json={
+            **self.request, "mode": "research", "split_scene": "A1S1"}).status_code, 422)
 
     async def test_busy_poll_result_and_demo_privacy(self):
         demo = main.CACHE_FILE.read_bytes()

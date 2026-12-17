@@ -10,7 +10,7 @@ After a movie, fans ask “What if they’d done this instead?” A viewer might
 
 ## Status
 
-**Checkpoint:** Local MVP built and verified (FastAPI + vanilla JS, live Savant runs). 26 s demo recorded (`docs/demo.mp4`, `docs/screenshot.jpeg`). Public repo: https://github.com/altinkey/butterfly-effect. Next: post on X and submit the entry form.
+**Checkpoint:** Original Script demo preserved. Research mode added with a live WWII example (10 articles, 49,706 words) and a separate walkthrough in `docs/research-demo.mp4`. Public repo: https://github.com/altinkey/butterfly-effect.
 
 ## Phase 1 — Define the first story and benchmark
 
@@ -42,8 +42,8 @@ Example: **What if Romeo received the letter before buying poison?** He would kn
 **Deadline: December 18, 2026, 11:59 p.m. PT.** [Official rules](https://subq.ai/contextmax/rules)
 
 - [x] Publish the code in a public repo. Explain Savant’s long-context role in the README and credit third-party materials. → https://github.com/altinkey/butterfly-effect (public, account `altinkey`).
-- [ ] Post the demo and repo link publicly on X with @subquadratic, #BuiltWithSavant and #contest.
-- [ ] Submit both links through the [entry form](https://subq.ai/contextmax#entry-form).
+- [x] Post the original demo and repo link publicly on X.
+- [x] Submit both links through the [entry form](https://subq.ai/contextmax#entry-form) (reported by entrant).
 
 ## Idea archive — all 17 competition concepts
 

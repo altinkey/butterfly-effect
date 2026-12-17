@@ -4,13 +4,19 @@
 
 > Entry for the [SubQ Contextmaxxing Competition](https://subq.ai/contextmax) — Most Viral / Grand Prize.
 
-After a movie, everyone asks *"what if they'd just done this instead?"* A viewer forgets an earlier promise, a hidden motive, or who knew a secret. **The Butterfly Effect** gives SubQ Savant the complete script and one deviation. It simulates a plausible alternate timeline scene by scene — and highlights the easily missed details from earlier in the script that actually decide how the change plays out.
+**[Watch the new 34-second research demo](docs/research-demo.mp4)** · What if the Soviet Union collapsed in 1941?
+
+**Research** opens by default. Ask a counterfactual about history, science or fiction. Savant first proposes up to ten English Wikipedia article titles. The backend requests those titles with three concurrent requests at most, follows article redirects, skips disambiguation pages and duplicates, and takes up to 32,000 characters per article. With at least three usable articles, Savant reads the collected text together in one analysis request. Open the source list or the links on each ripple to check the baseline. The model may choose weak sources, miss relevant articles or infer the wrong consequences. The app checks reference IDs, not whether an article proves a claim. This is a single encyclopedia, not independent corroboration. Niche questions may fail.
+
+**Live example:** Savant analyzed 49,706 words from 10 articles (67,025 prompt tokens, 4,336 completion tokens, 144.32 seconds for analysis alone). The video replays [that saved response](data/research_demo.json). Use `/?demo=research` to open it locally. For a fresh run, **Rewrite history** uses your SubQ credits. Your question goes to SubQ and generated titles go to Wikimedia. Avoid private details.
+
+**Script** preserves the original experiment. Savant reads the whole play and traces which scenes change and which events survive. Open `/?demo=1` for the saved Shakespeare run.
 
 ![The Butterfly Effect result screen](docs/screenshot.jpeg)
 
 ▶ **[Watch the 26-second demo (MP4, silent screen capture)](docs/demo.mp4)** — recorded from the local app using the cached real Savant response. A live full-script run takes about 4–5 minutes; the demo skips that wait.
 
-## What it does
+## How Script mode works
 
 1. Loads a complete play script into numbered, citable scenes (`A4S1`, `A5S3`, …).
 2. Sends **the entire script in one request** together with the viewer's "what if" question to **`subq-savant-1.4`**.
@@ -28,7 +34,7 @@ Example (cached real Savant output, included in `data/demo_response.json`):
 >
 > Savant reads all 24 scenes (25,395 words). It concludes that Romeo skips the poison, Friar Lawrence still walks to the tomb expecting nobody to know, **Paris still keeps his vigil** because his grief is independent of the letter, and the final scene turns from double suicide into a hurried escape from the approaching watch. It points to three easily missed clues, including Capulet moving the wedding to the next morning (`A4S2`).
 
-## How this uses SubQ Savant
+## How Script mode uses SubQ Savant
 
 - **One request, full context:** the backend (`app/savant.py`) sends the whole script (`render_full_script`, 24 scenes, ~40k prompt tokens) every time. There is no chunking, no RAG, no vector database.
 - **Model:** `subq-savant-1.4` via the OpenAI-compatible Chat Completions endpoint (`https://api.subq.ai/v1/chat/completions`).
@@ -39,7 +45,7 @@ Example (cached real Savant output, included in `data/demo_response.json`):
 
 The interesting clues are **far apart**: the sleeping potion's duration is in Act IV scene 1, the undelivered letter in Act V scene 2, Paris's vigil in Act V scene 3, and the rushed wedding in Act IV scene 2. Retrieval has to guess which passages matter before it knows what the question will need. Savant sees them all at once, so it can keep an independent event like Paris's vigil unchanged while rewriting everything that depends on Romeo's knowledge. See [`benchmark/`](benchmark/README.md) for a same-model, same-question full-context vs. retrieval-excerpts comparison.
 
-## Honest limits
+## Script mode limits
 
 - **Context is not memory.** The script is supplied in the request; Savant does not permanently remember it between calls.
 - **Alternate events are simulated, not canon.** The prompt requires original-script citations for constraints and marks uncertain branches with confidence levels, but the model can still reason incorrectly or miss a detail. Citation validation only checks that scene ids exist, not that the interpretation is right.
@@ -66,15 +72,15 @@ For the tested Windows x64 CPython 3.12 environment, use `--require-hashes -r re
 
 ### Live simulation API
 
-`POST /api/simulate` returns **202** with a `job_id`. Poll `GET /api/simulate/{job_id}` every three seconds: **202** while running, **200** with the timeline, **502** on failure, or **404** after expiry. Treat the URL as private. Results expire 15 minutes after completion. The bundled `/api/demo` example is read-only.
+`POST /api/simulate` accepts `{"mode":"research","deviation":"What if Earth had no Moon?"}`. Omitting `mode` preserves the `script` API default. Scene hints only apply to scripts. The response is **202** with a `job_id`. Poll `GET /api/simulate/{job_id}` every three seconds: **202** with a stage while running, **200** with the timeline, **502** on failure, or **404** after expiry. Treat the URL as private. Results expire 15 minutes after completion. `/api/demo` and `/api/demo?mode=research` are read-only.
 
-Run **one worker**: jobs and limits live in process memory and reset on restart. Only one simulation runs at a time, with a 10-minute total deadline and three starts per client IP per rolling hour. Busy or rate-limited requests return **429** with `Retry-After`. For public deployments, restrict access to the paid endpoint, trust forwarded IPs only from your proxy, and keep job URLs out of access logs. IP limits alone do not cap total spending.
+Run **one worker**: jobs and limits live in process memory and reset on restart. Only one simulation runs at a time, with a 10-minute script or 15-minute research deadline and three starts per client IP per rolling hour. Busy or rate-limited requests return **429** with `Retry-After`. For public deployments, restrict access to the paid endpoint, trust forwarded IPs only from your proxy, and keep job URLs out of access logs. IP limits alone do not cap total spending.
 
 ### Using a different script
 
 Replace `data/romeo_and_juliet.txt` with another plain-text script in the same Gutenberg format (ALL-CAPS `ACT` / `SCENE` headings). The parser in `app/script_store.py` turns headings into stable `A#S#` scene ids. `data/demo_response.json` is the cached example shown by "See a finished example".
 
-## Measurements (actual runs)
+## Script measurements (actual runs)
 
 | Run | Model / effort | Prompt tokens | Completion tokens | Wall time | Citation check |
 |---|---|---:|---:|---:|---|
@@ -91,6 +97,7 @@ Replace `data/romeo_and_juliet.txt` with another plain-text script in the same G
 ```text
 app/
   main.py          FastAPI routes, citation validation, demo cache
+  research.py      Savant topic planning and Wikipedia article retrieval
   savant.py        Savant client, system prompt, strict JSON schema, key loading
   script_store.py  Gutenberg script parser → citable scenes + full-script renderer
 static/
@@ -104,11 +111,14 @@ benchmark/
   run_benchmark.py       context ablation: full script vs top-6 retrieved scenes
   results/               raw outputs + comparison.json
 docs/
+  research-demo.mp4      34-second research walkthrough
   demo.mp4               26-second walkthrough (uses the cached example)
   screenshot.jpeg        result screen
 ```
 
 ## Credits
+
+- [Wikipedia contributors](https://en.wikipedia.org/wiki/Wikipedia:Copyrights), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Source links accompany each research result. Article text is extracted and truncated for analysis.
 
 - *Romeo and Juliet* by William Shakespeare — Project Gutenberg eBook #1513, public domain.
 - Long-context inference by [SubQ Savant](https://subq.ai/) (`subq-savant-1.4`).
